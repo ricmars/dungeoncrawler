@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Emberdeep">
+<meta name="theme-color" content="#0b0910">
+<title>Emberdeep — Dungeon Crawler</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="s-title" class="screen">
+    <div class="title-art"><canvas id="title-cv" width="256" height="256"></canvas></div>
+    <h1 class="logo">EMBERDEEP</h1>
+    <p class="tag">Ten floors. Ten tyrants. One life.</p>
+    <div class="stack">
+      <button id="btn-continue" class="btn big gold">Continue</button>
+      <button id="btn-new" class="btn big">New Hero</button>
+    </div>
+    <div id="title-info"></div>
+    <div class="title-foot">
+      <button id="btn-sound" class="btn small ghost">🔊 Sound on</button>
+      <button id="btn-wipe" class="btn small ghost">Erase all data</button>
+    </div>
+  </section>
+
+  <section id="s-create" class="screen" hidden>
+    <h2 class="head">Create your hero</h2>
+    <label class="field"><span>Name</span><input id="c-name" maxlength="14" autocomplete="off" placeholder="Hero name"></label>
+    <div id="c-classes" class="classes"></div>
+    <div class="panel">
+      <div class="row between"><b>Attributes</b><span>Points left: <b id="c-points" class="goldtxt">0</b></span></div>
+      <div id="c-attrs"></div>
+    </div>
+    <div class="row gap">
+      <button id="c-back" class="btn">Back</button>
+      <button id="c-go" class="btn gold grow">Enter the world</button>
+    </div>
+  </section>
+
+  <section id="s-town" class="screen" hidden>
+    <div class="town-sky"><div class="town-name">Last Hearth</div><div class="town-sub">A lonely camp above the pit</div></div>
+    <div id="town-hero" class="panel"></div>
+    <div id="town-grave"></div>
+    <div class="panel">
+      <b>Descend into the dungeon</b>
+      <p class="dim small">Start from any floor you have already reached. Monsters return each time you leave.</p>
+      <div id="town-floors" class="floors"></div>
+    </div>
+    <div class="row gap">
+      <button id="t-shop" class="btn grow">🛒 Shop</button>
+      <button id="t-hero" class="btn grow">🧙 Hero</button>
+      <button id="t-menu" class="btn">☰</button>
+    </div>
+  </section>
+
+  <section id="s-dungeon" class="screen" hidden>
+    <header id="hud">
+      <div class="row between">
+        <span id="h-name"></span><span id="h-floor"></span><span id="h-gold"></span>
+      </div>
+      <div class="bars">
+        <div class="bar hp"><i id="b-hp"></i><span id="t-hp"></span></div>
+        <div class="bar mp"><i id="b-mp"></i><span id="t-mp"></span></div>
+      </div>
+      <div class="bar xp"><i id="b-xp"></i></div>
+    </header>
+    <div id="viewport">
+      <canvas id="view"></canvas>
+      <canvas id="mini"></canvas>
+      <div id="compass">N</div>
+      <div id="banner"></div>
+      <button id="action" class="btn gold" hidden></button>
+      <div id="combat" hidden>
+        <div id="foe-bar"><div id="foe-name"></div><div class="bar foe"><i id="b-foe"></i><span id="t-foe"></span></div><div id="foe-status"></div></div>
+        <div id="foe-wrap"><img id="foe" alt=""><div id="fx"></div></div>
+      </div>
+      <div id="flash"></div>
+      <div id="floats"></div>
+    </div>
+    <div id="log"></div>
+    <div id="controls">
+      <div id="explore">
+        <div class="pad">
+          <button data-mv="l" class="btn pbtn">↶</button>
+          <button data-mv="f" class="btn pbtn fwd">▲</button>
+          <button data-mv="r" class="btn pbtn">↷</button>
+          <button id="x-map" class="btn pbtn sm">🗺️<small>Map</small></button>
+          <button data-mv="b" class="btn pbtn">▼</button>
+          <button id="x-hero" class="btn pbtn sm">🎒<small>Hero</small><em id="pt-badge" hidden>!</em></button>
+        </div>
+        <div class="row gap quick">
+          <button id="x-hp" class="btn grow"></button>
+          <button id="x-mp" class="btn grow"></button>
+          <button id="x-leave" class="btn grow">🚪 Leave</button>
+        </div>
+      </div>
+      <div id="fight" hidden>
+        <div id="abilities"></div>
+        <div class="row gap quick">
+          <button data-act="defend" class="btn grow">🛡 Defend</button>
+          <button data-act="hp" id="f-hp" class="btn grow"></button>
+          <button data-act="mp" id="f-mp" class="btn grow"></button>
+          <button data-act="flee" class="btn grow">🏃 Flee</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal" hidden><div class="sheet"><header><h3 id="m-title"></h3><button id="m-close" class="btn small ghost">✕</button></header><div id="m-body"></div></div></div>
+  <div id="toast"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/dungeon.js"></script>
+<script src="js/art.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
