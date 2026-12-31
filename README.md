@@ -51,9 +51,10 @@ js/game.js            state, saving, exploration, combat UI, inventory, town
 
 ## Deploying
 
-1. In the repository go to **Settings → Pages → Build and deployment** and set **Source** to
-   **GitHub Actions** (one-time).
-2. Push or merge to `main`. The *Deploy to GitHub Pages* workflow publishes the site.
+1. Push or merge to `main`. The *Deploy to GitHub Pages* workflow builds the site and
+   force-pushes it to the `gh-pages` branch.
+2. One-time: in **Settings → Pages → Build and deployment**, set **Source** to
+   **Deploy from a branch** and pick **gh-pages** / **(root)**.
 
 ## Running locally
 
